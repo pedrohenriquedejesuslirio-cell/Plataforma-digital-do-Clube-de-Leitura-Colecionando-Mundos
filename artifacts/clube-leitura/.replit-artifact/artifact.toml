@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Clube de Leitura CEPCV"
+version = "1.0.0"
+id = "artifacts/clube-leitura"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25224
+
+[services.development]
+run = "pnpm --filter @workspace/clube-leitura run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/clube-leitura", "run", "build" ]
+publicDir = "artifacts/clube-leitura/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25224"
+BASE_PATH = "/"

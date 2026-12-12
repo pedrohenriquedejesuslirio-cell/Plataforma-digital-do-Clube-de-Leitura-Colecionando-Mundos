@@ -1,0 +1,1 @@
+- [Foco do projeto](foco-do-projeto.md) — a plataforma colaborativa serve ao letramento literário, à memória do clube e ao protagonismo juvenil.
