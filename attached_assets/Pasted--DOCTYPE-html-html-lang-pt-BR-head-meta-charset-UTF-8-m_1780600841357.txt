@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clube de Leitura CEPCV — Colecionando Mundos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #2ec4b6;
+  --teal-dark: #1a9e92;
+  --teal-deeper: #0d7a70;
+  --teal-light: #a8ede8;
+  --teal-pale: #e0f7f5;
+  --white: #ffffff;
+  --off-white: #f8fffe;
+  --ink: #0d2421;
+  --ink-soft: #1c3d38;
+  --gray: #6b8f8c;
+  --gray-light: #c8e6e4;
+  --accent: #ff6b6b;
+  --gold: #f4c430;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--off-white);
+  color:var(--ink);
+  font-family:'Nunito',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+.cursor{width:10px;height:10px;background:var(--teal);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .12s,background .2s;}
+.cursor-ring{width:36px;height:36px;border:1.5px solid var(--teal);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;transition:all .35s ease;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(13,36,33,0.97);
+  backdrop-filter:blur(8px);
+  padding:0.9rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--teal);
+}
+.nav-brand{display:flex;align-items:center;gap:0.8rem;text-decoration:none;}
+.nav-logo-circle{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid white;
+  flex-shrink:0;
+}
+.nav-logo-circle span{font-family:'Oswald',sans-serif;font-weight:700;font-size:0.75rem;color:var(--ink);text-align:center;line-height:1.1;}
+.nav-title{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:white;letter-spacing:.05em;}
+.nav-title em{font-style:normal;color:var(--teal);}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--teal);}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:6rem 2rem 4rem;
+}
+.hero-bg-circle{
+  position:absolute;
+  border-radius:50%;
+  background:var(--teal);
+  opacity:.04;
+  animation:pulse 4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+.hero-wave{
+  position:absolute;bottom:0;left:0;right:0;
+  height:80px;
+  background:var(--off-white);
+  clip-path:ellipse(55% 100% at 50% 100%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:1.5rem;
+}
+.hero-badge{
+  background:rgba(46,196,182,0.15);
+  border:1.5px solid var(--teal);
+  color:var(--teal-light);
+  padding:.4rem 1.2rem;border-radius:50px;
+  font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  opacity:0;animation:fadeUp .8s .2s forwards;
+}
+
+/* THE LOGO — SVG recreation of the club seal */
+.logo-seal{
+  width:220px;height:220px;
+  opacity:0;animation:fadeUp .9s .4s forwards;
+  filter:drop-shadow(0 8px 24px rgba(46,196,182,0.35));
+}
+
+.hero-tagline{
+  opacity:0;animation:fadeUp .9s .6s forwards;
+}
+.tagline-main{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(2rem,6vw,4rem);
+  font-weight:700;
+  color:white;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  line-height:1;
+}
+.tagline-script{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.2rem,3.5vw,2rem);
+  color:var(--teal-light);
+  display:block;
+  margin-top:.3rem;
+}
+.hero-quote{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1rem,2.5vw,1.4rem);
+  color:rgba(255,255,255,0.65);
+  font-style:italic;
+  max-width:480px;
+  opacity:0;animation:fadeUp .9s .8s forwards;
+}
+.hero-quote::before{content:'"';}
+.hero-quote::after{content:'"';}
+.hero-cta{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp .9s 1s forwards;
+}
+.btn-teal{
+  background:var(--teal);color:var(--ink);
+  padding:.8rem 2rem;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:800;
+  text-decoration:none;cursor:none;
+  transition:background .2s,transform .2s;
+  border:2px solid var(--teal);
+  display:inline-block;
+}
+.btn-teal:hover{background:var(--teal-dark);transform:translateY(-2px);}
+.btn-outline-w{
+  border:2px solid white;color:white;
+  padding:.8rem 2rem;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:800;
+  text-decoration:none;cursor:none;
+  transition:background .2s,transform .2s;
+  display:inline-block;
+}
+.btn-outline-w:hover{background:rgba(255,255,255,.1);transform:translateY(-2px);}
+
+.hero-scroll{
+  position:absolute;bottom:5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  color:rgba(255,255,255,.4);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  opacity:0;animation:fadeUp .8s 1.4s forwards;
+}
+.scroll-line{width:1px;height:40px;background:var(--teal);animation:scl 2s infinite;}
+@keyframes scl{0%,100%{opacity:.3;}50%{opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION SHARED */
+section{padding:6rem 2rem;}
+.section-tag{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.65rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--teal-dark);margin-bottom:.8rem;
+}
+.section-tag::before{content:'';width:1.5rem;height:2px;background:var(--teal);}
+.section-heading{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(1.8rem,4vw,3rem);font-weight:700;
+  line-height:1;margin-bottom:.5rem;
+  color:var(--ink);
+}
+.section-heading em{font-style:italic;color:var(--teal-dark);}
+.section-sub{color:var(--gray);font-size:.95rem;line-height:1.7;max-width:520px;}
+
+.inner{max-width:1100px;margin:0 auto;}
+
+/* HISTORIA */
+#historia{background:white;}
+.historia-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.historia-text p{font-size:1rem;line-height:1.9;color:#334;margin-bottom:1rem;}
+.historia-text p strong{color:var(--teal-dark);}
+.photo-collage{
+  position:relative;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:.8rem;
+}
+.photo-collage img{width:100%;height:100%;object-fit:cover;border-radius:12px;}
+.photo-big{grid-row:1/3;aspect-ratio:3/4;}
+.photo-sm{aspect-ratio:4/3;}
+.photo-badge{
+  position:absolute;bottom:-1rem;left:-1rem;
+  background:var(--teal);color:var(--ink);
+  padding:1rem 1.4rem;border-radius:12px;
+  font-family:'Oswald',sans-serif;
+  box-shadow:0 4px 20px rgba(46,196,182,.4);
+}
+.photo-badge-num{font-size:2rem;font-weight:700;display:block;line-height:1;}
+.photo-badge-lbl{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8;}
+
+/* SLOGAN BANNER */
+#slogan{
+  background:var(--teal);
+  padding:4rem 2rem;
+  text-align:center;
+}
+.slogan-inner{max-width:800px;margin:0 auto;}
+.slogan-script{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.5rem,4vw,2.5rem);
+  color:var(--ink);opacity:.7;margin-bottom:.5rem;
+}
+.slogan-big{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(2rem,6vw,4.5rem);
+  font-weight:700;color:var(--ink);
+  text-transform:uppercase;letter-spacing:.05em;
+  line-height:1;margin-bottom:.8rem;
+}
+.slogan-quote{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.1rem,2.5vw,1.6rem);
+  color:var(--ink-soft);
+}
+.slogan-ecg{margin:1.5rem auto 0;opacity:.35;}
+
+/* FOTOS DO CLUBE */
+#fotos{background:var(--ink);}
+.fotos-heading{color:white;}
+.fotos-heading .section-tag{color:var(--teal-light);}
+.fotos-heading .section-tag::before{background:var(--teal-light);}
+.fotos-heading .section-heading{color:white;}
+.fotos-gallery{
+  margin-top:2.5rem;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:280px 280px;
+  gap:.8rem;
+}
+.foto-item{border-radius:12px;overflow:hidden;position:relative;}
+.foto-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.foto-item:hover img{transform:scale(1.04);}
+.foto-item.big{grid-row:1/3;}
+.foto-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(13,36,33,.85));
+  padding:1.2rem 1rem .8rem;
+  color:white;font-size:.75rem;font-weight:600;
+  opacity:0;transition:opacity .3s;
+}
+.foto-item:hover .foto-caption{opacity:1;}
+
+/* MEMBROS */
+#membros{background:var(--teal-pale);}
+.membros-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;
+  margin-top:2.5rem;
+}
+.membro-card{
+  background:white;border-radius:14px;
+  padding:1.2rem 1rem;text-align:center;
+  border:1.5px solid transparent;
+  transition:border-color .2s,transform .2s;
+  cursor:none;
+}
+.membro-card:hover{border-color:var(--teal);transform:translateY(-3px);}
+.membro-card.ex{opacity:.6;background:#f0f0f0;}
+.av{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;
+  margin:0 auto .7rem;border:2px solid var(--teal-light);
+}
+.membro-name{font-size:.82rem;font-weight:700;color:var(--ink);line-height:1.3;}
+.membro-role{font-size:.68rem;color:var(--gray);margin-top:.2rem;}
+.membro-badge{
+  display:inline-block;margin-top:.5rem;
+  font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:.2rem .6rem;border-radius:50px;
+}
+.mb-ativo{background:var(--teal-pale);color:var(--teal-deeper);}
+.mb-ex{background:#f0f0f0;color:#888;}
+.mb-prof{background:#fff3cd;color:#7a5c00;}
+
+/* INDICAÇÃO */
+#indicacoes{background:white;}
+.indicacoes-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.2rem;
+  margin-top:2.5rem;
+}
+.livro-card{
+  border-radius:14px;overflow:hidden;
+  aspect-ratio:2/3;position:relative;cursor:none;
+}
+.livro-cover{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1.5rem 1rem;text-align:center;
+  transition:transform .3s;
+}
+.livro-card:hover .livro-cover{transform:scale(1.04);}
+.livro-title{
+  font-family:'Dancing Script',cursive;
+  font-size:1.1rem;font-weight:700;color:white;line-height:1.3;
+}
+.livro-author{font-size:.65rem;color:rgba(255,255,255,.75);margin-top:.4rem;letter-spacing:.05em;text-transform:uppercase;}
+.livro-overlay{
+  position:absolute;inset:0;
+  background:rgba(13,36,33,.88);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1rem;text-align:center;opacity:0;transition:opacity .3s;
+}
+.livro-card:hover .livro-overlay{opacity:1;}
+.livro-genre{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--teal-light);margin-bottom:.5rem;}
+.livro-stars{color:var(--gold);font-size:1rem;margin-top:.5rem;}
+
+/* REUNIÕES */
+#reunioes{background:var(--ink);}
+.reunioes-heading{color:white;}
+.reunioes-heading .section-tag{color:var(--teal-light);}
+.reunioes-heading .section-tag::before{background:var(--teal-light);}
+.reunioes-heading .section-heading{color:white;}
+.reunioes-list{display:flex;flex-direction:column;gap:2px;margin-top:2.5rem;}
+.reuniao{
+  display:grid;grid-template-columns:90px 1fr auto;
+  gap:2rem;align-items:center;
+  background:#1c3d38;padding:1.5rem 2rem;
+  text-decoration:none;color:white;
+  border-left:3px solid transparent;
+  transition:background .2s,border-color .2s;
+}
+.reuniao:first-child{border-radius:12px 12px 0 0;}
+.reuniao:last-child{border-radius:0 0 12px 12px;}
+.reuniao:hover{background:#224940;border-left-color:var(--teal);}
+.reuniao-date{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;color:var(--teal);line-height:1;}
+.reuniao-date span{display:block;font-size:.6rem;font-family:'Nunito',sans-serif;color:var(--gray-light);letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem;}
+.reuniao-tema{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;}
+.reuniao-desc{font-size:.8rem;color:var(--gray-light);margin-top:.25rem;}
+.reuniao-icon{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(46,196,182,.4);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--teal);font-size:1rem;
+  transition:background .2s;
+}
+.reuniao:hover .reuniao-icon{background:var(--teal);color:var(--ink);}
+
+/* EVENTOS */
+#eventos{background:var(--teal);}
+.eventos-heading .section-tag{color:var(--ink);opacity:.6;}
+.eventos-heading .section-tag::before{background:var(--ink);}
+.eventos-heading .section-heading{color:var(--ink);}
+.eventos-heading .section-sub{color:var(--ink-soft);}
+.eventos-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;
+  margin-top:2.5rem;
+}
+.evento{
+  background:rgba(13,36,33,.12);
+  border:1.5px solid rgba(13,36,33,.15);
+  border-radius:14px;padding:1.8rem 1.5rem;
+  transition:background .3s;
+}
+.evento:hover{background:rgba(13,36,33,.2);}
+.evento-icon{font-size:2rem;margin-bottom:.8rem;}
+.evento-name{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:.4rem;}
+.evento-desc{font-size:.82rem;color:var(--ink-soft);line-height:1.7;}
+
+/* PRODUCAO */
+#producao{background:white;}
+.producao-masonry{
+  columns:3;column-gap:1rem;
+  margin-top:2.5rem;
+}
+@media(max-width:700px){.producao-masonry{columns:1;}}
+.producao-item{
+  break-inside:avoid;margin-bottom:1rem;
+  background:var(--teal-pale);
+  border-radius:12px;padding:1.5rem;
+  border-left:3px solid var(--teal);
+  position:relative;
+}
+.p-type{font-size:.6rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:.6rem;}
+.p-content{
+  font-family:'Dancing Script',cursive;
+  font-size:1.05rem;color:var(--ink-soft);line-height:1.8;
+}
+.p-author{font-size:.7rem;color:var(--gray);margin-top:.8rem;text-align:right;font-weight:600;}
+
+/* FOOTER */
+footer{
+  background:var(--ink);
+  padding:4rem 2rem 2rem;
+  text-align:center;
+}
+.footer-seal{margin:0 auto 1.5rem;}
+.footer-name{
+  font-family:'Oswald',sans-serif;
+  font-size:1.5rem;font-weight:700;color:var(--teal);
+  letter-spacing:.05em;margin-bottom:.3rem;
+}
+.footer-sub{
+  font-family:'Dancing Script',cursive;
+  font-size:1.1rem;color:rgba(255,255,255,.5);
+  margin-bottom:2rem;
+}
+.footer-links{
+  display:flex;justify-content:center;gap:2rem;
+  list-style:none;margin-bottom:2.5rem;
+}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;}
+.footer-links a:hover{color:var(--teal);}
+.footer-line{width:60px;height:1px;background:rgba(46,196,182,.3);margin:0 auto 1.5rem;}
+.footer-copy{font-size:.65rem;color:rgba(255,255,255,.25);letter-spacing:.08em;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:.8rem 1.2rem;}
+  .nav-links{display:none;}
+  section{padding:4rem 1.2rem;}
+  .historia-grid{grid-template-columns:1fr;}
+  .fotos-gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .fotos-gallery .foto-item.big{grid-row:auto;}
+  .reuniao{grid-template-columns:70px 1fr;}
+  .reuniao-icon{display:none;}
+  footer{padding:3rem 1.2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-brand">
+    <div class="nav-logo-circle">
+      <span>CL<br>CV</span>
+    </div>
+    <span class="nav-title">Clube de Leitura · <em>CEPCV</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#historia">História</a></li>
+    <li><a href="#fotos">Fotos</a></li>
+    <li><a href="#membros">Membros</a></li>
+    <li><a href="#indicacoes">Livros</a></li>
+    <li><a href="#reunioes">Reuniões</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle" style="width:600px;height:600px;top:-100px;right:-200px;"></div>
+  <div class="hero-bg-circle" style="width:400px;height:400px;bottom:-100px;left:-150px;animation-delay:2s;"></div>
+
+  <div class="hero-content">
+    <span class="hero-badge">Clube de Leitura do CEPCV · Santa Bárbara, BA</span>
+
+    <!-- LOGO SEAL SVG recreated from club design -->
+    <svg class="logo-seal" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="topArc" d="M 30,110 A 80,80 0 0,1 190,110"/>
+        <path id="botArc" d="M 40,130 A 80,80 0 0,0 180,130"/>
+        <clipPath id="circleClip"><circle cx="110" cy="110" r="100"/></clipPath>
+      </defs>
+      <!-- Outer ring -->
+      <circle cx="110" cy="110" r="108" fill="none" stroke="#2ec4b6" stroke-width="2" opacity=".4"/>
+      <!-- Main circle -->
+      <circle cx="110" cy="110" r="100" fill="#2ec4b6"/>
+      <!-- Inner white ring -->
+      <circle cx="110" cy="110" r="96" fill="none" stroke="white" stroke-width="2.5"/>
+      <!-- Top arc text -->
+      <text font-family="Nunito,sans-serif" font-size="11" font-weight="700" fill="white" letter-spacing="1.5">
+        <textPath href="#topArc" startOffset="10%">Clube de Leitura do CEPCV</textPath>
+      </text>
+      <!-- Banner shape -->
+      <g transform="translate(110,85)">
+        <polygon points="-68,0 -68,28 -80,14 -68,0" fill="#1a9e92"/>
+        <polygon points="68,0 68,28 80,14 68,0" fill="#1a9e92"/>
+        <rect x="-68" y="0" width="136" height="28" rx="2" fill="#1a9e92"/>
+        <text x="0" y="19" text-anchor="middle" font-family="Dancing Script,cursive" font-size="17" font-weight="700" fill="white">Colecionando</text>
+      </g>
+      <!-- MUNDOS text -->
+      <text x="110" y="132" text-anchor="middle" font-family="Oswald,sans-serif" font-size="28" font-weight="700" fill="white" letter-spacing="3">MUNDOS</text>
+      <!-- ECG line -->
+      <polyline points="52,152 65,152 70,144 76,162 82,140 88,160 93,148 98,152 115,152 120,144 126,162 132,140 138,160 143,148 148,152 168,152" fill="none" stroke="white" stroke-width="1.8" opacity=".6"/>
+      <!-- Bottom arc text -->
+      <text font-family="Nunito,sans-serif" font-size="9" font-weight="600" fill="white" opacity=".85" letter-spacing=".5">
+        <textPath href="#botArc" startOffset="5%">"Um leitor vive mil vidas antes de morrer"</textPath>
+      </text>
+    </svg>
+
+    <div class="hero-tagline">
+      <p class="tagline-main">Colecionando</p>
+      <span class="tagline-script">Mundos desde 2022</span>
+    </div>
+    <p class="hero-quote">Um leitor vive mil vidas antes de morrer</p>
+    <div class="hero-cta">
+      <a href="#historia" class="btn-teal">Nossa história</a>
+      <a href="https://www.instagram.com/clubedolivro_cepcv" target="_blank" class="btn-outline-w">Instagram</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Explorar</span>
+  </div>
+  <div class="hero-wave"></div>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia">
+  <div class="inner historia-grid">
+    <div class="reveal">
+      <p class="section-tag">01 — Nossa história</p>
+      <h2 class="section-heading">Um sonho que <em>virou realidade</em></h2>
+      <div class="historia-text" style="margin-top:1.5rem;">
+        <p>Um sonho de reunir jovens da escola pública para embarcar no mundo da leitura. Certo dia, ao deparar com algumas alunas lendo, discutindo, fazendo resenhas e <strong>se divertindo com a leitura</strong>, a professora teve a certeza: o Clube de Leitura era um sonho possível.</p>
+        <p>E agora, utilizamos esse espaço para contar nossas histórias, nossas narrativas, nossas aventuras, nossas viagens e as lindas e novas amizades que estão nascendo com o Clube.</p>
+        <p>Para nós, <strong>Colecionadores de Mundos</strong>, a leitura nos proporciona liberdade de pensamento, de informação e de criatividade — e nos permite ter empatia com personagens diferentes, pois conhecemos realidades diferentes da nossa.</p>
+      </div>
+    </div>
+    <div class="photo-collage reveal">
+      <img class="photo-big" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="Clube de Leitura reunião">
+      <img class="photo-sm" src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80" alt="Livros">
+      <img class="photo-sm" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Leitura">
+      <div class="photo-badge">
+        <span class="photo-badge-num">2022</span>
+        <span class="photo-badge-lbl">Fundado com amor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLOGAN BANNER -->
+<div id="slogan">
+  <div class="slogan-inner reveal">
+    <p class="slogan-script">Clube de Leitura do CEPCV</p>
+    <p class="slogan-big">Colecionando Mundos</p>
+    <p class="slogan-quote">Um leitor vive mil vidas antes de morrer</p>
+    <svg class="slogan-ecg" width="200" height="40" viewBox="0 0 200 40">
+      <polyline points="0,20 20,20 28,8 36,34 44,4 52,36 58,16 66,20 90,20 98,8 106,34 114,4 122,36 128,16 136,20 200,20" fill="none" stroke="#0d2421" stroke-width="2"/>
+    </svg>
+  </div>
+</div>
+
+<!-- FOTOS DO CLUBE -->
+<section id="fotos">
+  <div class="inner">
+    <div class="fotos-heading reveal">
+      <p class="section-tag">02 — Galeria</p>
+      <h2 class="section-heading" style="color:white;">Momentos do <em style="color:var(--teal);">Clube</em></h2>
+      <p class="section-sub" style="color:var(--gray-light);">Cada encontro, uma história. Cada foto, uma memória que ficou.</p>
+    </div>
+    <div class="fotos-gallery reveal">
+      <div class="foto-item big">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&q=80" alt="Leitura em grupo">
+        <div class="foto-caption">Rodas de leitura — nosso momento favorito</div>
+      </div>
+      <div class="foto-item">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400&q=80" alt="Livros coloridos">
+        <div class="foto-caption">Nossa galeria literária</div>
+      </div>
+      <div class="foto-item">
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=80" alt="Escrita criativa">
+        <div class="foto-caption">Produção dos clubistas</div>
+      </div>
+      <div class="foto-item">
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80" alt="Estudantes">
+        <div class="foto-caption">Aniversário do Clube — Ago 2023</div>
+      </div>
+      <div class="foto-item">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80" alt="Educação">
+        <div class="foto-caption">Roda de conversa com escritora</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBROS -->
+<section id="membros">
+  <div class="inner">
+    <div class="reveal">
+      <p class="section-tag">03 — Os Colecionadores</p>
+      <h2 class="section-heading">Membros do <em>Clube</em></h2>
+      <p class="section-sub">Cada membro traz seu próprio mundo. Juntos, criamos algo impossível de terminar.</p>
+    </div>
+
+    <!-- Professoras -->
+    <p style="font-size:.65rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--teal-dark);margin:2rem 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid var(--teal-light);">Professoras fundadoras</p>
+    <div class="membros-grid" id="grid-profs"></div>
+
+    <!-- Ativos -->
+    <p style="font-size:.65rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--teal-dark);margin:2rem 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid var(--teal-light);">Colecionadores ativos</p>
+    <div class="membros-grid" id="grid-ativos"></div>
+
+    <!-- Ex-membros -->
+    <p style="font-size:.65rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);margin:2rem 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid #ddd;">Ex-membros — sempre parte da história</p>
+    <div class="membros-grid" id="grid-ex"></div>
+  </div>
+</section>
+
+<!-- LIVROS / INDICAÇÕES -->
+<section id="indicacoes">
+  <div class="inner">
+    <div class="reveal">
+      <p class="section-tag">04 — Leituras</p>
+      <h2 class="section-heading">Livros que já <em>viajamos juntos</em></h2>
+      <p class="section-sub">Nossa galeria de mundos colecionados.</p>
+    </div>
+    <div class="indicacoes-grid reveal">
+      <div class="livro-card" style="background:linear-gradient(135deg,#2ec4b6 0%,#0d7a70 100%)">
+        <div class="livro-cover"><p class="livro-title">Entre Cordéis, Causos e Vivências</p><p class="livro-author">Maria José de Lima Macedo</p></div>
+        <div class="livro-overlay"><p class="livro-genre">Literatura de Cordel</p><p class="livro-title" style="font-size:.95rem">Entre Cordéis</p><p class="livro-stars">★★★★★</p></div>
+      </div>
+      <div class="livro-card" style="background:linear-gradient(135deg,#1a3d38 0%,#2ec4b6 100%)">
+        <div class="livro-cover"><p class="livro-title">Alice no País das Maravilhas</p><p class="livro-author">Lewis Carroll</p></div>
+        <div class="livro-overlay"><p class="livro-genre">Fantasia / Clássico</p><p class="livro-title" style="font-size:.95rem">Alice</p><p class="livro-stars">★★★★☆</p></div>
+      </div>
+      <div class="livro-card" style="background:linear-gradient(135deg,#0d4a44 0%,#1a9e92 100%)">
+        <div class="livro-cover"><p class="livro-title">Quarto de Despejo</p><p class="livro-author">Carolina Maria de Jesus</p></div>
+        <div class="livro-overlay"><p class="livro-genre">Diário / Memórias</p><p class="livro-title" style="font-size:.95rem">Quarto de Despejo</p><p class="livro-stars">★★★★★</p></div>
+      </div>
+      <div class="livro-card" style="background:linear-gradient(135deg,#0a5c54 0%,#2ec4b6 100%)">
+        <div class="livro-cover"><p class="livro-title">Ponciá Vicêncio</p><p class="livro-author">Conceição Evaristo</p></div>
+        <div class="livro-overlay"><p class="livro-genre">Romance</p><p class="livro-title" style="font-size:.95rem">Ponciá Vicêncio</p><p class="livro-stars">★★★★★</p></div>
+      </div>
+      <div class="livro-card" style="background:linear-gradient(135deg,#154f4a 0%,#2ec4b6 100%)">
+        <div class="livro-cover"><p class="livro-title">Becos da Memória</p><p class="livro-author">Conceição Evaristo</p></div>
+        <div class="livro-overlay"><p class="livro-genre">Escrevivência</p><p class="livro-title" style="font-size:.95rem">Becos da Memória</p><p class="livro-stars">★★★★★</p></div>
+      </div>
+      <div class="livro-card" style="background:linear-gradient(135deg,#0d2421 0%,#1a9e92 100%)">
+        <div class="livro-cover"><p class="livro-title">O Pequeno Príncipe</p><p class="livro-author">Antoine de Saint-Exupéry</p></div>
+        <div class="livro-overlay"><p class="livro-genre">Conto / Filosófico</p><p class="livro-title" style="font-size:.95rem">O Pequeno Príncipe</p><p class="livro-stars">★★★★★</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REUNIÕES -->
+<section id="reunioes">
+  <div class="inner">
+    <div class="reunioes-heading reveal">
+      <p class="section-tag">05 — Encontros</p>
+      <h2 class="section-heading">Reuniões do Clube</h2>
+    </div>
+    <div class="reunioes-list reveal">
+      <a href="https://youtu.be/o0jReUuzMNw" target="_blank" class="reuniao">
+        <div class="reuniao-date">03<span>Jun 2025</span></div>
+        <div><p class="reuniao-tema">Reunião de Planejamento — Novo Site</p><p class="reuniao-desc">Organização dos conteúdos e definição da identidade digital do Clube.</p></div>
+        <div class="reuniao-icon">▶</div>
+      </a>
+      <a href="https://www.instagram.com/p/CwEYpsbAZxP/" target="_blank" class="reuniao">
+        <div class="reuniao-date">18<span>Ago 2023</span></div>
+        <div><p class="reuniao-tema">Aniversário do Clube do Livro!</p><p class="reuniao-desc">Um ano de leitura, amizade e aventuras literárias no CEPCV.</p></div>
+        <div class="reuniao-icon">↗</div>
+      </a>
+      <a href="https://www.instagram.com/p/CsXEYe8gCMW/" target="_blank" class="reuniao">
+        <div class="reuniao-date">17<span>Mai 2023</span></div>
+        <div><p class="reuniao-tema">Roda de Conversa — Entre Cordéis</p><p class="reuniao-desc">Com a escritora Maria José de Lima Macedo. Causos, cordéis e vivências.</p></div>
+        <div class="reuniao-icon">↗</div>
+      </a>
+      <a href="https://www.instagram.com/clubedolivro_cepcv" target="_blank" class="reuniao">
+        <div class="reuniao-date">2022<span>Fundação</span></div>
+        <div><p class="reuniao-tema">Primeiro Encontro — O Sonho Começa</p><p class="reuniao-desc">O dia em que alunas lendo espontaneamente inspiraram o nascimento do Clube.</p></div>
+        <div class="reuniao-icon">↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos">
+  <div class="inner">
+    <div class="eventos-heading reveal">
+      <p class="section-tag">06 — Ações</p>
+      <h2 class="section-heading">Colecionando Lugares...</h2>
+      <p class="section-sub">Eventos e ações culturais do Clube pelo território.</p>
+    </div>
+    <div class="eventos-grid reveal">
+      <div class="evento"><div class="evento-icon">📍</div><p class="evento-name">Rodas de Conversa</p><p class="evento-desc">Encontros com escritores, poetas e pensadores para debater literatura e vida.</p></div>
+      <div class="evento"><div class="evento-icon">✍️</div><p class="evento-name">Lançamentos Literários</p><p class="evento-desc">O Clube apoia e participa de lançamentos do Suplemento Literário e autores locais.</p></div>
+      <div class="evento"><div class="evento-icon">🗺️</div><p class="evento-name">Visitas Culturais</p><p class="evento-desc">Visitamos espaços culturais, bibliotecas e feiras literárias da região e do estado.</p></div>
+      <div class="evento"><div class="evento-icon">🎭</div><p class="evento-name">Sarau e Performance</p><p class="evento-desc">Apresentações de poesia, teatro e música inspiradas nas leituras do Clube.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUÇÃO DO MÊS -->
+<section id="producao" style="background:var(--teal-pale)">
+  <div class="inner">
+    <div class="reveal">
+      <p class="section-tag">07 — Criatividade</p>
+      <h2 class="section-heading">Produção do <em>Mês</em></h2>
+      <p class="section-sub">Fotos, textos, poemas, desenhos e esculturas — a arte dos clubistas em destaque.</p>
+    </div>
+    <div class="producao-masonry reveal">
+      <div class="producao-item"><p class="p-type">Poesia</p><p class="p-content">"Cada página virada é um mundo conquistado. Cada história ouvida, um olhar renovado."</p><p class="p-author">— Clubista do Vespertino</p></div>
+      <div class="producao-item"><p class="p-type">Texto Livre</p><p class="p-content">"Quando entrei no Clube, ler era uma obrigação. Hoje é uma necessidade, como respirar."</p><p class="p-author">— Membro desde 2022</p></div>
+      <div class="producao-item"><p class="p-type">Micro-conto</p><p class="p-content">"Ela abriu o livro e o mundo parou. Por dentro das páginas, encontrou o silêncio que ninguém mais sabia dar."</p><p class="p-author">— Clubista, 2025</p></div>
+      <div class="producao-item"><p class="p-type">Resenha</p><p class="p-content">"Carolina Maria de Jesus não escreveu um diário. Ela gritou em papel. E nós, ao ler, não podemos mais fingir que não ouvimos."</p><p class="p-author">— Membro do Clube</p></div>
+      <div class="producao-item"><p class="p-type">Poesia</p><p class="p-content">"Somos colecionadores — não de objetos, mas de mundos. Cada livro, uma dimensão nova."</p><p class="p-author">— Clube do Livro CEPCV</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <!-- Mini seal in footer -->
+  <svg class="footer-seal" width="80" height="80" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="fTopArc" d="M 30,110 A 80,80 0 0,1 190,110"/>
+      <path id="fBotArc" d="M 40,130 A 80,80 0 0,0 180,130"/>
+    </defs>
+    <circle cx="110" cy="110" r="108" fill="none" stroke="rgba(46,196,182,.3)" stroke-width="2"/>
+    <circle cx="110" cy="110" r="100" fill="#2ec4b6" opacity=".15"/>
+    <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(46,196,182,.4)" stroke-width="1.5"/>
+    <text font-family="Nunito,sans-serif" font-size="11" font-weight="700" fill="rgba(46,196,182,.7)" letter-spacing="1.5"><textPath href="#fTopArc" startOffset="10%">Clube de Leitura do CEPCV</textPath></text>
+    <g transform="translate(110,85)"><rect x="-50" y="0" width="100" height="22" rx="2" fill="rgba(46,196,182,.2)"/><text x="0" y="15" text-anchor="middle" font-family="Dancing Script,cursive" font-size="13" fill="#2ec4b6">Colecionando</text></g>
+    <text x="110" y="130" text-anchor="middle" font-family="Oswald,sans-serif" font-size="20" font-weight="700" fill="#2ec4b6" opacity=".7" letter-spacing="2">MUNDOS</text>
+    <text font-family="Nunito,sans-serif" font-size="8" fill="rgba(46,196,182,.5)"><textPath href="#fBotArc" startOffset="8%">"Um leitor vive mil vidas antes de morrer"</textPath></text>
+  </svg>
+  <p class="footer-name">Clube de Leitura · CEPCV</p>
+  <p class="footer-sub">Colecionando Mundos desde 2022</p>
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/clubedolivro_cepcv" target="_blank">Instagram</a></li>
+    <li><a href="https://youtu.be/o0jReUuzMNw" target="_blank">YouTube</a></li>
+    <li><a href="#historia">Nossa História</a></li>
+    <li><a href="#membros">Integrantes</a></li>
+  </ul>
+  <div class="footer-line"></div>
+  <p class="footer-copy">© 2025 Clube de Leitura CEPCV · Santa Bárbara, Bahia · Feito com amor pela literatura</p>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button,.membro-card,.livro-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2)';ring.style.width='56px';ring.style.height='56px';ring.style.borderColor='#2ec4b6';ring.style.opacity='1';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';ring.style.width='36px';ring.style.height='36px';ring.style.opacity='.5';});
+});
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// MEMBROS DATA
+const profs=[
+  {n:"Barbara Maria",role:"Fundadora",badge:"prof"},
+  {n:"Charlene de Jesus",role:"Co-fundadora",badge:"prof"},
+];
+const ativos=[
+  "Pedro Henrique Lirio","Laisy","Stephany","Alefe","Edna","Wesley","Raissa",
+  "Wellington","Alice","Artur","Bia","Caio","Gabi","Heloise","Yasmin","Ingrid",
+  "Cari","Laura","Lucas","Luna","Luisa","Maria Clara","Mariana","Mila","Miranda",
+  "NATO","Pamela","Rachel","Raine","Rai","Rosana","Talita","Wagner","Vitoria Santos",
+  "Julia","Lucivania","Camile","Stephanie Araujo","Samua","Ana Beatriz",
+  "Beatriz Cerqueira","Sara Luane","Luzia","Sara","Karine","Carine","Tailane",
+  "Beatriz","Gustavo Adne","Ramon","Joao Nicolas","Iasmim","Marcos","Luane",
+  "Taiany","Sabrine","Polly","Vinicius","Bya","Glauber","Mizya Raquel",
+  "Luiz Gabriel","Maria Poliana","Lucy","Rebeca","Camily","Rainy"
+];
+const exs=["Ana","Caua","Fly","Lo"];
+
+const avPalette=[
+  ["#e0f7f5","#0d7a70"],["#d0f0ee","#1a9e92"],["#b8e8e4","#0d5c55"],
+  ["#a8ede8","#0a4a44"],["#c5f0ec","#155f58"],["#e8faf9","#1a9e92"]
+];
+function avColor(n){const i=n.charCodeAt(0)%6;return avPalette[i];}
+function initials(n){return n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();}
+
+function renderGrid(containerId, list, isProf, isEx){
+  const g=document.getElementById(containerId);
+  list.forEach(item=>{
+    const name = isProf ? item.n : item;
+    const role = isProf ? item.role : '';
+    const [bg,tc]=avColor(name);
+    const d=document.createElement('div');
+    d.className='membro-card'+(isEx?' ex':'');
+    d.innerHTML=`<div class="av" style="background:${bg};color:${tc}">${initials(name)}</div>
+      <p class="membro-name">${name}</p>
+      ${role?`<p class="membro-role">${role}</p>`:''}
+      <span class="membro-badge ${isProf?'mb-prof':isEx?'mb-ex':'mb-ativo'}">${isProf?'Professora':isEx?'Ex-membro':'Colecionador'}</span>`;
+    g.appendChild(d);
+  });
+}
+renderGrid('grid-profs', profs, true, false);
+renderGrid('grid-ativos', ativos, false, false);
+renderGrid('grid-ex', exs, false, true);
+</script>
+</body>
+</html>
